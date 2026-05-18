@@ -1,0 +1,696 @@
+/* ========================= */
+/* GLOBAL */
+/* ========================= */
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  transition:0.6s;
+}
+
+/* ========================= */
+/* DAY MODE */
+/* ========================= */
+
+body.day-mode{
+  background:
+  linear-gradient(
+    to bottom,
+    #ffd4d4,
+    #ffe4b5,
+    #a5d8ff
+  );
+  color:#333;
+}
+
+/* ========================= */
+/* NIGHT MODE */
+/* ========================= */
+
+body.night-mode{
+  background:
+  linear-gradient(
+    to bottom,
+    #1b1b3a,
+    #2f2f5f,
+    #17263c
+  );
+  color:white;
+}
+
+/* ========================= */
+/* SKY */
+/* ========================= */
+
+.sky{
+  position:fixed;
+  width:100%;
+  height:250px;
+  top:0;
+  left:0;
+  overflow:hidden;
+  z-index:-1;
+}
+
+/* ========================= */
+/* SUN & MOON */
+/* ========================= */
+
+.theme-btn{
+  position:absolute;
+  top:20px;
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:2rem;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.sun{
+  left:20px;
+  background:#ffd54f;
+  box-shadow:0 0 30px #ffd54f;
+}
+
+.moon{
+  right:20px;
+  background:#cfd8dc;
+  box-shadow:0 0 20px #cfd8dc;
+}
+
+.active-theme{
+  transform:scale(1.1);
+}
+
+/* ========================= */
+/* CLOUDS */
+/* ========================= */
+
+.cloud{
+  position:absolute;
+  background:white;
+  opacity:0.8;
+  border-radius:50px;
+}
+
+.cloud::before,
+.cloud::after{
+  content:"";
+  position:absolute;
+  background:white;
+  border-radius:50%;
+}
+
+.cloud1{
+  width:120px;
+  height:50px;
+  top:100px;
+  animation:cloudMove 35s linear infinite;
+}
+
+.cloud2{
+  width:150px;
+  height:60px;
+  top:150px;
+  animation:cloudMove 45s linear infinite;
+}
+
+.cloud3{
+  width:100px;
+  height:40px;
+  top:60px;
+  animation:cloudMove 50s linear infinite;
+}
+
+@keyframes cloudMove{
+  from{
+    left:-200px;
+  }
+  to{
+    left:110%;
+  }
+}
+
+/* ========================= */
+/* STARS */
+/* ========================= */
+
+.stars{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  background-image:
+  radial-gradient(white 1px, transparent 1px);
+  background-size:50px 50px;
+  animation:twinkle 2s infinite alternate;
+}
+
+body.night-mode .stars{
+  display:block;
+}
+
+@keyframes twinkle{
+  from{
+    opacity:0.3;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar{
+  margin-top:120px;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:12px;
+  padding:20px;
+}
+
+.nav-btn{
+  background:#8d6e63;
+  color:white;
+  border:none;
+  padding:14px 20px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:600;
+  transition:0.3s;
+  box-shadow:0 6px 0 #6d4c41;
+}
+
+.nav-btn:hover{
+  transform:translateY(-3px);
+}
+
+.nav-btn.active{
+  background:#ffb74d;
+  box-shadow:0 6px 0 #ef6c00;
+}
+
+/* ========================= */
+/* PAGE */
+/* ========================= */
+
+.page{
+  display:none;
+  padding:30px;
+  min-height:70vh;
+}
+
+.active-page{
+  display:block;
+}
+
+.section-title{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.section-title h1{
+  font-size:2.3rem;
+}
+
+/* ========================= */
+/* PAPER FORM */
+/* ========================= */
+
+.paper-form{
+  max-width:700px;
+  margin:auto;
+  background:#fff8e1;
+  padding:30px;
+  border-radius:30px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+.paper-form input,
+.paper-form textarea{
+  width:100%;
+  border:none;
+  border-radius:20px;
+  padding:16px;
+  margin-bottom:16px;
+  font-family:'Poppins';
+}
+
+.paper-form textarea{
+  min-height:220px;
+  resize:none;
+}
+
+.paper-form button{
+  background:#ff8a65;
+  color:white;
+  border:none;
+  padding:15px;
+  border-radius:20px;
+  cursor:pointer;
+  width:100%;
+  font-size:1rem;
+}
+
+/* ========================= */
+/* OCEAN */
+/* ========================= */
+
+.ocean-area{
+  position:relative;
+  width:100%;
+  min-height:500px;
+  border-radius:30px;
+  overflow:hidden;
+  background:rgba(0,140,255,0.2);
+}
+
+.ocean-area::after{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:120px;
+  bottom:0;
+  left:0;
+  background:
+  radial-gradient(circle,#7ec8ff 20%, transparent 20%);
+  background-size:100px 100px;
+  animation:wave 6s linear infinite;
+}
+
+@keyframes wave{
+  from{
+    transform:translateX(0);
+  }
+  to{
+    transform:translateX(-100px);
+  }
+}
+
+/* ========================= */
+/* BOTTLE */
+/* ========================= */
+
+.bottle{
+  position:absolute;
+  font-size:2rem;
+  cursor:pointer;
+  animation:floatBottle 4s ease-in-out infinite;
+}
+
+@keyframes floatBottle{
+  0%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+/* ========================= */
+/* AFFIRMATION */
+/* ========================= */
+
+.affirmation-form{
+  display:flex;
+  gap:10px;
+  margin-bottom:30px;
+}
+
+.affirmation-form input{
+  flex:1;
+  padding:14px;
+  border:none;
+  border-radius:15px;
+}
+
+.affirmation-form button{
+  padding:14px;
+  border:none;
+  border-radius:15px;
+  background:#ffb6c1;
+  cursor:pointer;
+}
+
+.affirmation-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+}
+
+.note{
+  background:#fff9c4;
+  padding:20px;
+  border-radius:20px;
+  min-height:140px;
+  animation:dropNote 0.7s ease;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+@keyframes dropNote{
+  from{
+    transform:translateY(-100px) rotate(-10deg);
+    opacity:0;
+  }
+  to{
+    transform:translateY(0) rotate(0);
+    opacity:1;
+  }
+}
+
+/* ========================= */
+/* GROUNDING */
+/* ========================= */
+
+.grounding-box{
+  max-width:700px;
+  margin:auto;
+  text-align:center;
+}
+
+.speech-bubble{
+  background:white;
+  color:#333;
+  padding:40px;
+  border-radius:30px;
+  position:relative;
+  font-size:1.2rem;
+  animation:fadeIn 0.5s ease;
+}
+
+.speech-bubble::after{
+  content:"";
+  position:absolute;
+  bottom:-20px;
+  left:50%;
+  transform:translateX(-50%);
+  border-width:20px;
+  border-style:solid;
+  border-color:white transparent transparent transparent;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+#nextGroundingBtn{
+  margin-top:30px;
+  border:none;
+  background:#64b5f6;
+  color:white;
+  padding:15px 25px;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+/* ========================= */
+/* SOS */
+/* ========================= */
+
+/* ========================= */
+/* SOS CARD */
+/* ========================= */
+
+.sos-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.sos-card{
+  position:relative;
+
+  background:
+  linear-gradient(
+    to bottom,
+    #ffe0b2,
+    #ffcc80
+  );
+
+  border:5px solid #8d6e63;
+
+  border-radius:30px;
+
+  padding:30px;
+
+  box-shadow:
+  0 10px 0 #6d4c41,
+  0 15px 30px rgba(0,0,0,0.15);
+
+  transition:0.3s ease;
+
+  overflow:hidden;
+}
+
+.sos-card:hover{
+  transform:
+  translateY(-6px)
+  rotate(-1deg);
+}
+
+/* Pelampung kecil */
+
+.sos-card::before{
+  content:"🛟";
+
+  position:absolute;
+
+  top:15px;
+  right:15px;
+
+  font-size:2.5rem;
+
+  animation:floatRing 3s ease-in-out infinite;
+}
+
+@keyframes floatRing{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-6px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+
+}
+
+.sos-card h2{
+  margin-bottom:14px;
+  color:#5d4037;
+  font-size:1.4rem;
+}
+
+.sos-card .hotline{
+  font-size:1.3rem;
+  font-weight:700;
+  color:#d84315;
+  margin-bottom:14px;
+}
+
+.sos-card p{
+  line-height:1.8;
+  color:#4e342e;
+}
+
+/* ========================= */
+/* SAFE ROOM */
+/* ========================= */
+
+.safe-room{
+  max-width:800px;
+  margin:auto;
+  background:rgba(255,255,255,0.8);
+  padding:30px;
+  border-radius:30px;
+}
+
+.safe-room ul{
+  list-style:none;
+}
+
+.safe-room li{
+  margin-bottom:16px;
+  font-size:1.1rem;
+}
+
+/* ========================= */
+/* ABOUT */
+/* ========================= */
+
+.about-box{
+  max-width:700px;
+  margin:auto;
+  background:rgba(255,255,255,0.85);
+  padding:30px;
+  border-radius:30px;
+  text-align:center;
+}
+
+/* ========================= */
+/* MODAL */
+/* ========================= */
+
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.5);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:999;
+}
+
+.hidden{
+  display:none;
+}
+
+.modal-content{
+  background:white;
+  color:#333;
+  padding:30px;
+  border-radius:30px;
+  width:90%;
+  max-width:500px;
+  position:relative;
+  text-align:center;
+}
+
+.close-modal{
+  position:absolute;
+  right:20px;
+  top:15px;
+  cursor:pointer;
+}
+
+/* ========================= */
+/* FLOATING SOS */
+/* ========================= */
+
+/* ========================= */
+/* SOS SECTION */
+/* ========================= */
+
+.sos-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:25px;
+  max-width:1000px;
+  margin:auto;
+}
+
+.sos-card{
+  position:relative;
+  overflow:hidden;
+
+  background:rgba(255,255,255,0.2);
+  backdrop-filter:blur(14px);
+
+  border:2px solid rgba(255,255,255,0.4);
+
+  border-radius:28px;
+
+  padding:28px;
+
+  box-shadow:
+  0 10px 30px rgba(0,0,0,0.12);
+
+  transition:0.35s ease;
+}
+
+.sos-card::before{
+  content:"";
+  position:absolute;
+  width:140px;
+  height:140px;
+
+  background:rgba(255,255,255,0.15);
+
+  border-radius:50%;
+
+  top:-40px;
+  right:-40px;
+}
+
+.sos-card:hover{
+  transform:translateY(-8px) scale(1.02);
+
+  box-shadow:
+  0 20px 40px rgba(0,0,0,0.18);
+}
+
+.sos-card h2{
+  font-size:1.4rem;
+  margin-bottom:12px;
+}
+
+.sos-card p{
+  line-height:1.7;
+}
+
+.sos-card .hotline{
+  font-size:1.3rem;
+  font-weight:700;
+  margin:14px 0;
+  color:#ff6b81;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+  text-align:center;
+  padding:30px;
+  font-weight:600;
+}
+
+/* ========================= */
+/* RESPONSIVE */
+/* ========================= */
+
+@media(max-width:768px){
+
+  .section-title h1{
+    font-size:1.8rem;
+  }
+
+  .navbar{
+    gap:8px;
+  }
+
+  .nav-btn{
+    width:100%;
+  }
+
+}

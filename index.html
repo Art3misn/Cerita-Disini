@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peluk Laut — Mental Health Awareness</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="day-mode">
+
+  <!-- ========================= -->
+  <!-- LANGIT & THEME TOGGLE -->
+  <!-- ========================= -->
+  <div class="sky">
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
+    <div class="cloud cloud3"></div>
+
+    <div class="stars"></div>
+  </div>
+
+  <!-- ========================= -->
+  <!-- NAVBAR -->
+  <!-- ========================= -->
+  <nav class="navbar">
+    <button class="nav-btn active" data-target="dermaga">
+      Dermaga Cerita
+    </button>
+
+    <button class="nav-btn" data-target="lautan">
+      Lautan Lepas
+    </button>
+
+    <button class="nav-btn" data-target="afirmasi">
+      Papan Afirmasi
+    </button>
+
+    <button class="nav-btn" data-target="sauh">
+      Sauh Harapan
+    </button>
+
+    <button class="nav-btn" data-target="sos">
+      Pelampung Penyelamat
+    </button>
+
+    <button class="nav-btn" data-target="ruangaman">
+      Ruang Aman
+    </button>
+
+    <button class="nav-btn" data-target="tentang">
+      Tentang Kami
+    </button>
+  </nav>
+
+  <!-- ========================= -->
+  <!-- FLOATING SOS -->
+  <!-- ========================= -->
+  <button class="floating-sos" id="floatingSOS">
+    🛟 SOS
+  </button>
+
+  <!-- ========================= -->
+  <!-- MAIN CONTENT -->
+  <!-- ========================= -->
+  <main>
+
+    <!-- ================================= -->
+    <!-- 1. DERMAGA CERITA -->
+    <!-- ================================= -->
+    <section class="page active-page" id="dermaga">
+
+      <div class="section-title">
+        <h1>🌊 Dermaga Cerita</h1>
+        <p>
+          Tuliskan bebanmu dan biarkan laut membawanya perlahan...
+        </p>
+      </div>
+
+      <div class="paper-form">
+
+        <input
+          type="text"
+          id="nickname"
+          placeholder="Nama Samaran..."
+        />
+
+        <textarea
+          id="storyInput"
+          placeholder="Tulis isi hatimu di sini..."
+        ></textarea>
+
+        <button id="throwBottleBtn">
+          Lempar ke Laut 🌊
+        </button>
+
+      </div>
+
+      <div class="bottle-animation-area" id="bottleAnimationArea">
+
+      </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- 2. LAUTAN LEPAS -->
+    <!-- ================================= -->
+    <section class="page" id="lautan">
+
+      <div class="section-title">
+        <h1>🍾 Lautan Lepas</h1>
+        <p>
+          Banyak hati lain sedang berjuang bersamamu.
+        </p>
+      </div>
+
+      <div class="ocean-area" id="oceanArea">
+
+      </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- 3. PAPAN AFIRMASI -->
+    <!-- ================================= -->
+    <section class="page" id="afirmasi">
+
+      <div class="section-title">
+        <h1>💌 Papan Afirmasi</h1>
+        <p>
+          Tinggalkan pesan hangat untuk orang lain.
+        </p>
+      </div>
+
+      <div class="affirmation-form">
+
+        <input
+          type="text"
+          id="affirmationInput"
+          placeholder="Tulis afirmasi positif..."
+        />
+
+        <button id="addAffirmationBtn">
+          Tambah Memo
+        </button>
+
+      </div>
+
+      <div class="affirmation-grid" id="affirmationGrid">
+
+      </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- 4. SAUH HARAPAN -->
+    <!-- ================================= -->
+    <section class="page" id="sauh">
+
+      <div class="section-title">
+        <h1>⚓ Sauh Harapan</h1>
+        <p>
+          Teknik grounding 5-4-3-2-1
+        </p>
+      </div>
+
+      <div class="grounding-box">
+
+        <div class="speech-bubble" id="groundingText">
+          Tarik napas perlahan...
+        </div>
+
+        <button id="nextGroundingBtn">
+          Lanjut
+        </button>
+
+      </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- 5. SOS -->
+    <!-- ================================= -->
+    <div class="sos-cards">
+
+  <div class="sos-card">
+
+    <h2>🫂 Hotline LISA</h2>
+
+    <div class="hotline">
+      119 ext 8
+    </div>
+
+    <p>
+      Layanan bantuan kesehatan mental Indonesia
+      yang siap mendengarkan.
+    </p>
+
+  </div>
+
+  <div class="sos-card">
+
+    <h2>🌊 Into The Light</h2>
+
+    <div class="hotline">
+      @intothelightid
+    </div>
+
+    <p>
+      Komunitas edukasi kesehatan mental dan
+      pencegahan bunuh diri.
+    </p>
+
+  </div>
+
+</div>
+    </section>
+
+    <!-- ================================= -->
+    <!-- 6. RUANG AMAN -->
+    <!-- ================================= -->
+    <section class="page" id="ruangaman">
+
+      <div class="section-title">
+        <h1>🏠 Ruang Aman</h1>
+      </div>
+
+      <div class="safe-room">
+
+        <ul>
+          <li>💙 Tidak menghakimi cerita orang lain.</li>
+          <li>💙 Hormati privasi dan anonimitas.</li>
+          <li>💙 Hindari kata-kata yang memicu luka.</li>
+          <li>💙 Jangan menyebarkan kebencian.</li>
+          <li>💙 Jadilah tempat pulang yang hangat.</li>
+        </ul>
+
+      </div>
+
+    </section>
+
+    <!-- ================================= -->
+    <!-- 7. TENTANG -->
+    <!-- ================================= -->
+    <section class="page" id="tentang">
+
+      <div class="section-title">
+        <h1>Tentang Kami</h1>
+      </div>
+
+      <div class="about-box">
+
+        <h2>Fachri Akbar</h2>
+
+        <p>
+          Website ini dibuat sebagai ruang kecil yang hangat
+          untuk siapa pun yang sedang lelah, kehilangan arah,
+          atau hanya ingin didengar.
+        </p>
+
+        <p>
+          Semoga tempat ini bisa menjadi pengingat bahwa
+          kamu tetap berharga, bahkan saat dunia terasa berat.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- ========================= -->
+  <!-- MODAL SURAT -->
+  <!-- ========================= -->
+  <div class="modal hidden" id="letterModal">
+
+    <div class="modal-content">
+
+      <span class="close-modal" id="closeModal">
+        ✖
+      </span>
+
+      <h2>📜 Surat Anonim</h2>
+
+      <p id="modalLetterText"></p>
+
+      <div class="modal-actions">
+
+        <button id="hugBtn">
+          Kirim Pelukan 💖
+        </button>
+
+        <button id="reportBtn">
+          Laporkan 🚩
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ========================= -->
+  <!-- EMERGENCY MODAL -->
+  <!-- ========================= -->
+  <div class="modal hidden" id="emergencyModal">
+
+    <div class="modal-content emergency-content">
+
+      <h2>🫂 Kamu Tidak Sendiri</h2>
+
+      <p>
+        Kami mendeteksi kata-kata yang menunjukkan kamu sedang
+        berada dalam kondisi sangat berat.
+      </p>
+
+      <p>
+        Tolong jangan memikul semuanya sendirian ya...
+      </p>
+
+      <button id="goSOSBtn">
+        Buka Pelampung Penyelamat
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    Dibuat tahun 2026 oleh Fachri
+  </footer>
+  <!-- JS -->
+<script type="module" src="script.js"></script>
+
+</body>
+</html>
